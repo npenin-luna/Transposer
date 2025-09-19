@@ -8,9 +8,9 @@ import studio.lunabee.app.transposer.core.ui.theme.CoreTheme
 @Composable
 fun DegreeList(
     degrees: List<Int>,
-    selectedDegree: Int?,
-    onClick: (degree: Int) -> Unit,
-    onLongClick: (degree: Int) -> Unit,
+    selectedDegreeIndex: Int?,
+    onClick: (pos: Int) -> Unit,
+    onLongClick: (pos: Int) -> Unit,
 ) {
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(
@@ -20,12 +20,12 @@ fun DegreeList(
             CoreTheme.spacing.medium,
         )
     ) {
-        degrees.forEach { degree ->
+        degrees.forEachIndexed { index, degree ->
             DegreeItem(
                 degree = degree,
-                onClick = { onClick(degree) },
-                isSelected = selectedDegree == degree,
-                onLongClick = { onLongClick(degree) }
+                onClick = { onClick(index) },
+                isSelected = selectedDegreeIndex == index,
+                onLongClick = { onLongClick(index) }
             )
         }
     }

@@ -18,7 +18,7 @@ data class ChordProgressionState(
     val withTransposition: Boolean,
     val selectedInterval: Interval,
     val direction: TranspositionHelper.TranspositionDirection,
-    val selectedDegree: Int?,
+    val selectedDegreeIndex: Int?,
     val scaleTransformation: ScaleTransformation?,
 ) {
     val transposedScale: Scale = if (withTransposition) {
@@ -38,10 +38,12 @@ data class ChordProgressionState(
     }
 
     val selectedChord: Chord? =
-        selectedDegree?.let {
-            Chord.fromDegree(
-                degree = it,
-                scale = transposedScale,
-            )
+        selectedDegreeIndex?.let {
+            degrees.getOrNull(it)?.let { degree ->
+                Chord.fromDegree(
+                    degree = degree,
+                    scale = transposedScale,
+                )
+            }
         }
 }

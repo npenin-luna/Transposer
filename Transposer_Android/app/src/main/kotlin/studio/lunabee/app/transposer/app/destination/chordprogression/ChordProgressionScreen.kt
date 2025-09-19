@@ -28,6 +28,7 @@ import studio.lunabee.app.transposer.app.composable.ScaleModeSelection
 import studio.lunabee.app.transposer.app.composable.ScaleView
 import studio.lunabee.app.transposer.app.destination.chordprogression.composable.DegreeList
 import studio.lunabee.app.transposer.app.destination.chordprogression.composable.DropdownContent
+import studio.lunabee.app.transposer.app.destination.chordprogression.composable.PlayerView
 import studio.lunabee.app.transposer.app.destination.transpose.composable.DirectionSelectionView
 import studio.lunabee.app.transposer.app.destination.transpose.composable.IntervalSelectionView
 import studio.lunabee.app.transposer.core.ui.composable.CoreScreen
@@ -39,6 +40,7 @@ fun ChordProgressionScreen(
     viewModel: ChordProgressionViewModel = koinViewModel()
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val playerState by viewModel.playerState.collectAsStateWithLifecycle()
     state.bottomSheetState?.BottomSheet()
 
     CoreScreen(
@@ -55,11 +57,21 @@ fun ChordProgressionScreen(
             )
         ) {
             DropdownContent(
+                title = "Player",
+                expanded = false,
+            ) {
+                PlayerView(
+                    playerState = playerState,
+                    onTogglePlay = viewModel::togglePlayer,
+                    onSetPos = viewModel::setPlayerPos,
+                )
+            }
+            DropdownContent(
                 title = "Scale selection",
                 expanded = true,
             ) {
-                Column(
-                    verticalArrangement = Arrangement.spacedBy(
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(
                         CoreTheme.spacing.medium,
                     )
                 ) {
@@ -131,14 +143,12 @@ fun ChordProgressionScreen(
             }
             DegreeList(
                 degrees = state.degrees,
-                selectedDegree = state.selectedChord?.notes?.first()?.let { chordNote ->
-                    state.transposedScale.notes.indexOf(chordNote) + 1
+                selectedDegreeIndex = state.selectedDegreeIndex,
+                onClick = { pos ->
+                    viewModel.selectDegree(pos = pos)
                 },
-                onClick = { degree ->
-                    viewModel.selectDegree(degree = degree)
-                },
-                onLongClick = { degree ->
-                    viewModel.removeDegree(degree = degree)
+                onLongClick = { pos ->
+                    viewModel.removeDegree(pos = pos)
                 }
             )
 
@@ -167,7 +177,7 @@ private fun TranspositionToggle(
             onCheckedChange = { onToggle() },
             colors = CheckboxDefaults.colors(
                 checkedColor = CoreTheme.colors.secondaryContainer,
-                uncheckedColor = CoreTheme.colors.secondaryContainer,
+                uncheckedColor = CoreTheme.colors.primaryContent,
                 checkmarkColor = CoreTheme.colors.secondaryContent,
             )
         )

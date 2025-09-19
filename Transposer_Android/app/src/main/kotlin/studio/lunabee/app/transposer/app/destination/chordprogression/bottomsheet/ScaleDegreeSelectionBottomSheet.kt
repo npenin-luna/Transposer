@@ -14,7 +14,7 @@ import studio.lunabee.app.transposer.core.ui.theme.CoreTheme
 class ScaleDegreeSelectionBottomSheet(
     private val degrees: List<Int>,
     private val onClose: () -> Unit,
-    private val onSelect: (degree: Int) -> Unit,
+    private val onSelect: (pos: Int) -> Unit,
 ) : CoreBottomSheetState {
     @Composable
     override fun BottomSheet() {
@@ -39,7 +39,7 @@ class ScaleDegreeSelectionBottomSheet(
                         onSelect(it)
                         closeWithAnim()
                     },
-                    selectedDegree = null,
+                    selectedDegreeIndex = null,
                     onLongClick = {},
                 )
             }
