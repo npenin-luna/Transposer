@@ -15,9 +15,10 @@ import studio.lunabee.app.transposer.data.Scale
 @Composable
 fun ScaleView(
     scale: Scale,
+    modifier: Modifier = Modifier,
 ) {
     Box(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth(),
         contentAlignment = Alignment.Center,
     ) {

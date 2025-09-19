@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import studio.lunabee.app.transposer.app.composable.NoteSelectionListener
 import studio.lunabee.app.transposer.app.destination.chordprogression.bottomsheet.ScaleDegreeSelectionBottomSheet
+import studio.lunabee.app.transposer.app.destination.chordprogression.bottomsheet.ScaleTransformationBottomSheet
 import studio.lunabee.app.transposer.app.destination.transpose.state.NoteSelectionState
 import studio.lunabee.app.transposer.data.Interval
 import studio.lunabee.app.transposer.data.Mode
@@ -27,6 +28,7 @@ class ChordProgressionViewModel : ViewModel() {
             selectedDegree = null,
             degrees = emptyList(),
             withTransposition = false,
+            scaleTransformation = null,
         )
     )
     val state: StateFlow<ChordProgressionState> = _state.asStateFlow()
@@ -74,7 +76,7 @@ class ChordProgressionViewModel : ViewModel() {
     }
 
     fun selectDegreeChord() {
-        val availableDegreesNotes = _state.value.tansposedScale.notes
+        val availableDegreesNotes = _state.value.transposedScale.notes
             .dropLast(1)
             .mapIndexed { index, note -> index + 1 }
             .filter { !_state.value.degrees.contains(it) }
@@ -134,6 +136,24 @@ class ChordProgressionViewModel : ViewModel() {
     fun setDirection(direction: TranspositionHelper.TranspositionDirection) {
         _state.value = _state.value.copy(
             direction = direction,
+        )
+    }
+
+    fun selectScaleTransformation() {
+        _state.value = _state.value.copy(
+            bottomSheetState = ScaleTransformationBottomSheet(
+                onClose = {
+                    _state.value = _state.value.copy(
+                        bottomSheetState = null,
+                    )
+                },
+                onSelect = {
+                    _state.value = _state.value.copy(
+                        scaleTransformation = it,
+                    )
+                },
+                scale = _state.value.transposedScale,
+            )
         )
     }
 }

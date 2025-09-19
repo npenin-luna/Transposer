@@ -97,7 +97,13 @@ fun ChordProgressionScreen(
                 }
             }
             ScaleView(
-                scale = state.tansposedScale,
+                modifier = Modifier
+                    .clickable {
+                        viewModel.selectScaleTransformation()
+                    },
+                scale = state.scaleTransformation?.let {
+                    state.transposedScale.transform(it)
+                } ?: state.transposedScale,
             )
             Row(
                 modifier = Modifier
@@ -126,7 +132,7 @@ fun ChordProgressionScreen(
             DegreeList(
                 degrees = state.degrees,
                 selectedDegree = state.selectedChord?.notes?.first()?.let { chordNote ->
-                    state.tansposedScale.notes.indexOf(chordNote) + 1
+                    state.transposedScale.notes.indexOf(chordNote) + 1
                 },
                 onClick = { degree ->
                     viewModel.selectDegree(degree = degree)
