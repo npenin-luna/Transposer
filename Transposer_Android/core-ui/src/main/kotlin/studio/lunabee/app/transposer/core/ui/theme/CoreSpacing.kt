@@ -6,10 +6,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 
 object CoreSpacing {
-    // Here goes your spacing
-    // val SpacingXs: Dp = 4.dp
+    val small: Dp = 4.dp
+    val medium: Dp = 8.dp
+    val large: Dp = 16.dp
 }
 
 @Composable

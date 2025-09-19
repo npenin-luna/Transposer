@@ -1,5 +1,7 @@
 package studio.lunabee.app.transposer.data
 
+import studio.lunabee.app.transposer.data.ext.safeMod
+
 sealed interface Note {
     val name: String
     val alteration: Alteration?
@@ -85,18 +87,6 @@ sealed interface Note {
             B(alteration)
     }
 
-    companion object {
-        val OrderedNotes = listOf(
-            C(),
-            D(),
-            E(),
-            F(),
-            G(),
-            A(),
-            B(),
-        )
-    }
-
     operator fun plus(other: Interval): Note {
         val initialIndex = OrderedNotes.indexOfFirst { it.name == name }
 
@@ -126,11 +116,14 @@ sealed interface Note {
         // We retrieve the final note, without the alteration
         val finalNoteIndex = (initialIndex + other.distance - 1) % OrderedNotes.size
         val finalNote = OrderedNotes[finalNoteIndex]
-
         // We check for alteration
         return when {
-            distanceFromFinalNote > other.value -> finalNote.withAlteration(Alteration.Flat)
-            distanceFromFinalNote < other.value -> finalNote.withAlteration(Alteration.Sharp)
+            distanceFromFinalNote - other.value == 0.5f -> finalNote.withAlteration(Alteration.Flat)
+            // Augmented
+            distanceFromFinalNote - other.value == 1f -> finalNote - Interval.Second.Major
+            distanceFromFinalNote - other.value == -0.5f -> finalNote.withAlteration(Alteration.Sharp)
+            // Diminished
+            distanceFromFinalNote - other.value == -1f -> finalNote + Interval.Second.Major
             else -> finalNote
         }
     }
@@ -167,19 +160,56 @@ sealed interface Note {
 
         // We check for alteration
         return when {
-            distanceFromFinalNote > other.value -> finalNote.withAlteration(Alteration.Sharp)
-            distanceFromFinalNote < other.value -> finalNote.withAlteration(Alteration.Flat)
+            distanceFromFinalNote - other.value == 0.5f -> finalNote.withAlteration(Alteration.Sharp)
+            // Augmented
+            distanceFromFinalNote - other.value == 1f -> finalNote + Interval.Second.Major
+            distanceFromFinalNote - other.value == -0.5f -> finalNote.withAlteration(Alteration.Flat)
+            // Diminished
+            distanceFromFinalNote - other.value == -1f -> finalNote - Interval.Second.Major
             else -> finalNote
         }
     }
 
-    private infix fun Int.safeMod(size: Int): Int {
-        val modResult = this % size
+    companion object {
+        val OrderedNotes = listOf(
+            C(),
+            D(),
+            E(),
+            F(),
+            G(),
+            A(),
+            B(),
+        )
 
-        return if (modResult < 0) {
-            size + modResult
-        } else {
-            modResult
-        }
+        val AllNotesWithEnharmonics: List<List<Note>> =
+            listOf(
+                listOf(C()),
+                listOf(
+                    C(Alteration.Sharp),
+                    D(Alteration.Flat),
+                ),
+                listOf(D()),
+                listOf(
+                    D(Alteration.Sharp),
+                    E(Alteration.Flat),
+                ),
+                listOf(E()),
+                listOf(F()),
+                listOf(
+                    F(Alteration.Sharp),
+                    G(Alteration.Flat),
+                ),
+                listOf(G()),
+                listOf(
+                    G(Alteration.Sharp),
+                    A(Alteration.Flat),
+                ),
+                listOf(A()),
+                listOf(
+                    A(Alteration.Sharp),
+                    B(Alteration.Flat),
+                ),
+                listOf(B())
+            )
     }
 }

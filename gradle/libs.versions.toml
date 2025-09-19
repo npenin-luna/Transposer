@@ -1,4 +1,3 @@
-
 [plugins]
 
 androidxRoom = { id = "androidx.room", version.ref = "androidxRoom" }
@@ -51,6 +50,7 @@ lbMultiplatformLibrary = "1.0.0"
 lbResources = "1.1.0"
 lbcCore = "1.10.0"
 lbcPresenter = "1.7.0"
+materialExtendedIcons = "1.7.8"
 skie = "0.10.6"
 
 [libraries]
@@ -89,3 +89,4 @@ lbKtorKermit = { group = "studio.lunabee", name = "lbktor-kermit" }
 lbMultiplatformLibrary = { group = "studio.lunabee.plugins.multiplatform.library", name = "studio.lunabee.plugins.multiplatform.library.gradle.plugin", version.ref = "lbMultiplatformLibrary" }
 lbcCore = { group = "studio.lunabee.compose", name = "lbccore", version.ref = "lbcCore" }
 lbcPresenter = { group = "studio.lunabee.compose", name = "lbcpresenter", version.ref = "lbcPresenter" }
+materialIconsExtended = { group = "androidx.compose.material", name = "material-icons-extended", version.ref = "materialExtendedIcons" }

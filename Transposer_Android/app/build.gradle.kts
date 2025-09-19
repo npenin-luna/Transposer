@@ -32,6 +32,8 @@ dependencies {
     implementation(libs.lbCore)
     implementation(libs.lbcPresenter)
 
+    implementation(libs.materialIconsExtended)
+
     implementation(projects.coreUi)
     implementation(projects.domain)
     implementation(projects.shared)
