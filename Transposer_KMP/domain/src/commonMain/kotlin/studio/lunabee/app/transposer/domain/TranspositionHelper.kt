@@ -11,12 +11,13 @@ object TranspositionHelper {
      */
     fun transpose(
         notes: List<Note>,
-        initialMode: Mode,
         interval: Interval,
-    ): List<Note> = buildList {
-        val firstNoteIndexInMode = Note.OrderedNotes
-        // Indexes of the notes in the initial mode
-        val notesIndexesInMode: List<Int> =
+        direction: TranspositionDirection,
+    ): List<Note> = notes.map { note ->
+        when (direction) {
+            TranspositionDirection.Up -> note + interval
+            TranspositionDirection.Down -> note - interval
+        }
     }
 
     enum class TranspositionDirection {

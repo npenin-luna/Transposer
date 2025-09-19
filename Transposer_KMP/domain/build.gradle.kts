@@ -13,5 +13,9 @@ kotlin {
             api(projects.error)
             implementation(projects.repository)
         }
+
+        commonTest.dependencies {
+            implementation(libs.kotlinTest)
+        }
     }
 }
