@@ -22,9 +22,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import studio.lunabee.app.transposer.app.composable.ChordView
 import studio.lunabee.app.transposer.app.destination.transpose.TranspositionViewModel
 import studio.lunabee.app.transposer.app.destination.transpose.composable.BoxedItemMode
-import studio.lunabee.app.transposer.app.destination.transpose.composable.SubPartComposable
+import studio.lunabee.app.transposer.app.composable.SubPartComposable
 import studio.lunabee.app.transposer.app.destination.transpose.state.TranspositionState
 import studio.lunabee.app.transposer.app.ext.UiLongName
 import studio.lunabee.app.transposer.app.ext.UiName
@@ -84,38 +85,7 @@ fun ChordSection(
                 onRemove = viewModel::removeChordModifier,
                 modifiers = state.chordModifiers,
             )
-            Box(
-                modifier = Modifier.fillMaxWidth(),
-                contentAlignment = Alignment.Center,
-            ) {
-                Column(
-                    verticalArrangement = Arrangement
-                        .spacedBy(CoreTheme.spacing.medium),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Text(
-                        text = state.transposedChord.UiName,
-                        color = CoreTheme.colors.primaryContent,
-                        style = CoreTheme.typography.headline,
-                    )
-                    FlowRow(
-                        horizontalArrangement = Arrangement.spacedBy(
-                            CoreTheme.spacing.medium,
-                        ),
-                        verticalArrangement = Arrangement.spacedBy(
-                            CoreTheme.spacing.medium,
-                        )
-                    ) {
-                        state.transposedChord.notes.forEach { note ->
-                            Text(
-                                text = note.UiName,
-                                color = CoreTheme.colors.primaryContent,
-                                style = CoreTheme.typography.smallHeadline,
-                            )
-                        }
-                    }
-                }
-            }
+            ChordView(chord = state.transposedChord)
         }
     }
 }

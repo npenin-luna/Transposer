@@ -1,5 +1,7 @@
 package studio.lunabee.app.transposer.data
 
+import studio.lunabee.app.transposer.data.ext.safeMod
+
 data class Chord(
     val initialNote: Note,
     val denomination: Denomination,
@@ -77,6 +79,15 @@ data class Chord(
                 Major,
                 Augmented,
             )
+
+            fun fromIntervals(intervals: List<Interval>): Denomination? =
+                when {
+                    intervals[0] == Interval.Third.Minor && intervals[1] == Interval.Third.Minor -> Diminished
+                    intervals[0] == Interval.Third.Minor && intervals[1] == Interval.Third.Major -> Minor
+                    intervals[0] == Interval.Third.Major && intervals[1] == Interval.Third.Minor -> Major
+                    intervals[0] == Interval.Third.Major && intervals[1] == Interval.Third.Major -> Augmented
+                    else -> null
+                }
         }
     }
 
@@ -104,6 +115,54 @@ data class Chord(
                 MinorSeventh,
                 MajorSeventh,
             )
+
+            fun fromNotes(notes: List<Note>): Modifier? {
+                if (notes.getOrNull(3) == null) return null
+
+                val interval = notes.first().interval(notes[3])
+
+                return when (interval) {
+                    Interval.Seventh.Major -> MajorSeventh
+                    Interval.Seventh.Minor -> MinorSeventh
+                    else -> null
+                }
+            }
+        }
+    }
+
+    companion object {
+        fun fromNotes(notes: List<Note>): Chord {
+            val intervals = buildList {
+                for (i in 0 until  notes.lastIndex) {
+                    add(notes[i].interval(notes[i+1]))
+                }
+            }
+
+            val denomination = Denomination.fromIntervals(intervals = intervals) ?: Denomination.Major
+            // TODO: Check for multiple modifiers
+            val modifiers = listOfNotNull(Modifier.fromNotes(notes = notes))
+
+            return Chord(
+                initialNote = notes.first(),
+                denomination = denomination,
+                modifiers = modifiers,
+            )
+        }
+        fun fromDegree(
+            degree: Int,
+            scale: Scale,
+        ) : Chord {
+            val notes = buildList {
+                val scaleNotes = scale.notes.dropLast(1)
+                var currentIndex = degree - 1
+                add(scaleNotes[currentIndex])
+                (0 .. 2).forEach { _ ->
+                    val index = (currentIndex + 2) safeMod scaleNotes.size
+                    currentIndex = index
+                    add(scale.notes[index])
+                }
+            }
+            return fromNotes(notes = notes)
         }
     }
 }

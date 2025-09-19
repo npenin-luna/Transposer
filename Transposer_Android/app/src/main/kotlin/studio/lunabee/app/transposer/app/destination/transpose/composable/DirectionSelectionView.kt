@@ -1,6 +1,7 @@
 package studio.lunabee.app.transposer.app.destination.transpose.composable
 
 import androidx.compose.runtime.Composable
+import studio.lunabee.app.transposer.app.composable.SubPartComposable
 import studio.lunabee.app.transposer.core.ui.composable.CoreDropdownMenu
 import studio.lunabee.app.transposer.domain.TranspositionHelper
 

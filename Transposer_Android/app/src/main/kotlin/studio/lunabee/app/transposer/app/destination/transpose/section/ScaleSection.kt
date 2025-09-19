@@ -9,8 +9,10 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import studio.lunabee.app.transposer.app.composable.ScaleModeSelection
+import studio.lunabee.app.transposer.app.composable.ScaleView
 import studio.lunabee.app.transposer.app.destination.transpose.TranspositionViewModel
-import studio.lunabee.app.transposer.app.destination.transpose.composable.SubPartComposable
+import studio.lunabee.app.transposer.app.composable.SubPartComposable
 import studio.lunabee.app.transposer.app.destination.transpose.state.TranspositionState
 import studio.lunabee.app.transposer.app.ext.UiName
 import studio.lunabee.app.transposer.core.ui.composable.CoreDropdownMenu
@@ -27,38 +29,12 @@ fun ScaleSection(
             CoreTheme.spacing.medium,
         )
     ) {
-        SubPartComposable(
-            title = "Scale Mode"
-        ) {
-            CoreDropdownMenu(
-                elements = Mode.OrderedModes,
-                toString = { it.UiName },
-                selected = state.scaleMode,
-                onSelect = viewModel::setScaleMode,
-            )
-        }
-
-        Box(
-            modifier = Modifier
-                .fillMaxWidth(),
-            contentAlignment = Alignment.Center,
-        ) {
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(
-                    CoreTheme.spacing.medium,
-                ),
-                verticalArrangement = Arrangement.spacedBy(
-                    CoreTheme.spacing.medium,
-                )
-            ) {
-                state.transposedScale.notes.forEach { note ->
-                    Text(
-                        text = note.UiName,
-                        color = CoreTheme.colors.primaryContent,
-                        style = CoreTheme.typography.smallHeadline,
-                    )
-                }
-            }
-        }
+        ScaleModeSelection(
+            selected = state.scaleMode,
+            onSelect = viewModel::setScaleMode
+        )
+        ScaleView(
+            scale = state.transposedScale,
+        )
     }
 }

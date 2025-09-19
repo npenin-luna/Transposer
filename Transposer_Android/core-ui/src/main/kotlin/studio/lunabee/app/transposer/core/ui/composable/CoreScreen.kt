@@ -11,7 +11,7 @@ import studio.lunabee.app.transposer.core.ui.theme.CoreTheme
 
 @Composable
 fun CoreScreen(
-    onBack: (() -> Unit)? = null,
+    onBack: (() -> Unit)?,
     title: String,
     content: @Composable () -> Unit,
 ) {

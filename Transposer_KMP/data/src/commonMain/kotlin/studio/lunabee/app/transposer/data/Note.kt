@@ -170,6 +170,54 @@ sealed interface Note {
         }
     }
 
+    /**
+     * Founds the ascendant interval from the current note to the other
+     */
+    fun interval(other: Note): Interval {
+        val initialIndex = OrderedNotes.indexOfFirst { it.name == name }
+        val otherIndex = OrderedNotes.indexOfFirst { it.name == other.name }
+
+        // Distance between the two notes (giving the kind of interval)
+        val distance = if (initialIndex <= otherIndex) {
+            (otherIndex - initialIndex) + 1
+        } else {
+            (OrderedNotes.size - initialIndex) + otherIndex + 1
+        }
+
+        var distanceFromFinalNote = when (alteration) {
+            null -> 0f
+            Alteration.Flat -> 0.5f
+            Alteration.Sharp -> -0.5f
+
+        }
+        var currentNote = this.withAlteration(null)
+
+        // We count the distance between the starting note + 1 and the final note
+        (1 until distance).forEach { noteIndex ->
+            val nextNoteIndex: Int = (initialIndex + noteIndex) % OrderedNotes.size
+            val nextNote = OrderedNotes[nextNoteIndex]
+
+            val notePair = Pair(currentNote, nextNote)
+            val distanceBetween = if (notePair in Alteration.DemiAlteration) {
+                0.5f
+            } else {
+                1f
+            }
+            distanceFromFinalNote += distanceBetween
+            currentNote = nextNote
+        }
+
+        when (other.alteration) {
+            Alteration.Flat -> distanceFromFinalNote -= 0.5f
+            Alteration.Sharp -> distanceFromFinalNote += 0.5f
+            null -> {
+                /*no-op*/
+            }
+        }
+
+        return Interval.OrderedInterval.first { it.value == distanceFromFinalNote }
+    }
+
     companion object {
         val OrderedNotes = listOf(
             C(),

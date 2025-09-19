@@ -1,4 +1,4 @@
-package studio.lunabee.app.transposer.app.destination.transpose.composable
+package studio.lunabee.app.transposer.app.composable
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

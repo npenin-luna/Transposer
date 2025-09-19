@@ -1,0 +1,45 @@
+package studio.lunabee.app.transposer.app.destination.chordprogression
+
+import studio.lunabee.app.transposer.app.destination.transpose.state.NoteSelectionState
+import studio.lunabee.app.transposer.core.ui.bottomsheet.CoreBottomSheetState
+import studio.lunabee.app.transposer.data.Chord
+import studio.lunabee.app.transposer.data.Interval
+import studio.lunabee.app.transposer.data.Mode
+import studio.lunabee.app.transposer.data.Scale
+import studio.lunabee.app.transposer.domain.ScaleHelper
+import studio.lunabee.app.transposer.domain.TranspositionHelper
+
+data class ChordProgressionState(
+    val initialNoteState: NoteSelectionState,
+    val scaleMode: Mode,
+    val degrees: List<Int>,
+    val bottomSheetState: CoreBottomSheetState?,
+    val withTransposition: Boolean,
+    val selectedInterval: Interval,
+    val direction: TranspositionHelper.TranspositionDirection,
+    val selectedDegree: Int?
+) {
+    val tansposedScale: Scale = if (withTransposition) {
+        TranspositionHelper.transposeScale(
+            scale = ScaleHelper.buildScale(
+                initialNote = initialNoteState.selectedNote,
+                mode = scaleMode,
+            ),
+            interval = selectedInterval,
+            direction = direction,
+        )
+    } else {
+        ScaleHelper.buildScale(
+            initialNote = initialNoteState.selectedNote,
+            mode = scaleMode,
+        )
+    }
+
+    val selectedChord: Chord? =
+        selectedDegree?.let {
+            Chord.fromDegree(
+                degree = it,
+                scale = tansposedScale,
+            )
+        }
+}

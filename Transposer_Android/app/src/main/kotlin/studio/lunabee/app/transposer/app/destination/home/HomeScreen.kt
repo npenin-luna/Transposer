@@ -1,6 +1,8 @@
 package studio.lunabee.app.transposer.app.destination.home
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -14,15 +16,17 @@ import studio.lunabee.app.transposer.core.ui.theme.CoreTheme
 @Composable
 fun HomeScreen(
     toTranspose: () -> Unit,
+    toChordProgression: () -> Unit,
 ) {
     CoreScreen(
         onBack = null,
         title = "Transposer",
     ) {
-        Box(
+        Column(
             modifier = Modifier
                 .fillMaxSize(),
-            contentAlignment = Alignment.Center,
+            verticalArrangement = Arrangement.Center,
+            horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Button(
                 onClick = toTranspose,
@@ -33,6 +37,20 @@ fun HomeScreen(
             ) {
                 Text(
                     text = "Transpose",
+                    color = CoreTheme.colors.secondaryContent,
+                    style = CoreTheme.typography.body,
+                )
+            }
+
+            Button(
+                onClick = toChordProgression,
+                colors = ButtonDefaults.buttonColors(
+                    contentColor = CoreTheme.colors.secondaryContent,
+                    containerColor = CoreTheme.colors.secondaryContainer,
+                )
+            ) {
+                Text(
+                    text = "Chord Progression",
                     color = CoreTheme.colors.secondaryContent,
                     style = CoreTheme.typography.body,
                 )

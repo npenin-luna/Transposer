@@ -14,8 +14,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import org.koin.compose.viewmodel.koinViewModel
 import studio.lunabee.app.transposer.app.destination.transpose.composable.DirectionSelectionView
 import studio.lunabee.app.transposer.app.destination.transpose.composable.IntervalSelectionView
-import studio.lunabee.app.transposer.app.destination.transpose.composable.NoteSelectionView
-import studio.lunabee.app.transposer.app.destination.transpose.composable.SubPartComposable
+import studio.lunabee.app.transposer.app.composable.NoteSelectionView
+import studio.lunabee.app.transposer.app.composable.SubPartComposable
 import studio.lunabee.app.transposer.app.destination.transpose.section.ChordSection
 import studio.lunabee.app.transposer.app.destination.transpose.section.NoteSection
 import studio.lunabee.app.transposer.app.destination.transpose.section.ScaleSection

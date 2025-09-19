@@ -1,5 +1,6 @@
 package studio.lunabee.app.transposer.data
 
+import kotlin.math.exp
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -183,6 +184,32 @@ class NoteTest {
         assertEquals(
             expected = expectedResult,
             actual = initialNote + interval,
+        )
+    }
+
+    @Test
+    fun givenTwoNotes_whenRetrievingIntervalBetweenThem_thenResultShouldBeCorrect() {
+        val initialNote = Note.C()
+        val endNote = Note.E()
+
+        val expectedInterval = Interval.Third.Major
+
+        assertEquals(
+            expected = expectedInterval,
+            actual = initialNote.interval(endNote),
+        )
+    }
+
+    @Test
+    fun givenTwoOppositeNotes_whenRetrievingIntervalBetweenThem_thenResultShouldBeCorrect() {
+        val initialNote = Note.D()
+        val endNote = Note.C(Alteration.Sharp)
+
+        val expectedInterval = Interval.Seventh.Major
+
+        assertEquals(
+            expected = expectedInterval,
+            actual = initialNote.interval(endNote),
         )
     }
 }

@@ -6,6 +6,8 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import studio.lunabee.app.transposer.app.destination.chordprogression.ChordProgressionDestination
+import studio.lunabee.app.transposer.app.destination.chordprogression.ChordProgressionScreen
 import studio.lunabee.app.transposer.app.destination.home.HomeDestination
 import studio.lunabee.app.transposer.app.destination.home.HomeScreen
 import studio.lunabee.app.transposer.app.destination.transpose.TranspositionDestination
@@ -26,12 +28,23 @@ fun MainNavHost() {
             HomeScreen(
                 toTranspose = {
                     navController.navigate(TranspositionDestination)
+                },
+                toChordProgression = {
+                    navController.navigate(ChordProgressionDestination)
                 }
             )
         }
 
         composable<TranspositionDestination> {
             TranspositionScreen(
+                onBack = {
+                    navController.popBackStack()
+                }
+            )
+        }
+
+        composable<ChordProgressionDestination> {
+            ChordProgressionScreen(
                 onBack = {
                     navController.popBackStack()
                 }

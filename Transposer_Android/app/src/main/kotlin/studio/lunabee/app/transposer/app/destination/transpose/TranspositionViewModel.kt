@@ -5,7 +5,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import studio.lunabee.app.transposer.app.destination.transpose.bottomsheet.ChordModifierBottomSheet
-import studio.lunabee.app.transposer.app.destination.transpose.composable.NoteSelectionListener
+import studio.lunabee.app.transposer.app.composable.NoteSelectionListener
 import studio.lunabee.app.transposer.app.destination.transpose.state.NoteSelectionState
 import studio.lunabee.app.transposer.app.destination.transpose.state.TranspositionState
 import studio.lunabee.app.transposer.data.Chord
