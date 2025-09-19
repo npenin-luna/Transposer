@@ -1,0 +1,6 @@
+package studio.lunabee.app.transposer.core.ui.theme
+
+object CoreRadius {
+    // Here goes your radius values:
+    // val RadiusMinimal: Dp = 4.dp
+}

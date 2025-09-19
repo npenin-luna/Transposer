@@ -1,0 +1,9 @@
+"🤖 Android":
+- changed-files:
+  - any-glob-to-any-file: ['Transposer_Android/**']
+"🍎 iOS":
+- changed-files:
+  - any-glob-to-any-file: ['Transposer_iOS/**']
+"🫏 KMP":
+- changed-files:
+  - any-glob-to-any-file: ['Transposer_KMP/**']

@@ -37,7 +37,7 @@ daggerHilt = "2.57.1"
 desugarJdkLibs = "2.1.5"
 detekt = "1.23.8"
 koin = "4.1.1"
-kotlin = "2.2.20"
+kotlin = "2.2.10"
 kotlinxCoroutines = "1.10.2"
 kotlinxSerialization = "1.9.0"
 ksp = "2.2.20-2.0.3"
@@ -74,6 +74,7 @@ koinCore = { group = "io.insert-koin", name = "koin-core", version.ref = "koin" 
 koinViewmodel = { group = "io.insert-koin", name = "koin-compose-viewmodel", version.ref = "koin" }
 kotlinAndroid = { group = "org.jetbrains.kotlin", name = "kotlin-gradle-plugin", version.ref = "kotlin" }
 kotlinCompose = { group = "org.jetbrains.kotlin", name = "compose-compiler-gradle-plugin", version.ref = "kotlin" }
+kotlinTest = { group = "org.jetbrains.kotlin", name = "kotlin-test", version.ref = "kotlin" }
 kotlinxCoroutineBom = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-bom", version.ref = "kotlinxCoroutines" }
 kotlinxCoroutineCore = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core" }
 kotlinxSerializationJson = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "kotlinxSerialization" }

@@ -1,2 +1,4 @@
 ## code changes will send PR to following users
-* @LunabeeStudio/android-devs
+/Transposer_Android/ @LunabeeStudio/android-devs
+/Transposer_iOS/ @LunabeeStudio/ios-devs
+/Transposer_KMP/ @LunabeeStudio/ios-devs @LunabeeStudio/android-devs

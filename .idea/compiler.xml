@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="CompilerConfiguration">
-    <bytecodeTargetLevel target="17">
+    <bytecodeTargetLevel target="21">
       <module name="classic.Template.domain.commonMain" target="21" />
       <module name="classic.Template.domain.commonTest" target="21" />
       <module name="classic.Template.domain.jvmMain~1" target="21" />
